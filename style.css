@@ -111,6 +111,7 @@ dialog {
   max-width: 480px;
   padding: 0;
   border: none;
+  max-height: calc(100dvh - 32px);
   border-radius: 10px;
   background: white;
 }
@@ -151,8 +152,10 @@ label textarea {
   font-weight: normal;
 }
 
+/* the window never scrolls: on a short screen the message box gets smaller instead
+   (everything else in the window is about 400px tall) */
 textarea {
-  min-height: 120px;
+  height: clamp(2.5em, 100dvh - 400px, 120px);
   padding: 4px 8px;
   border: 1px solid var(--deep);
   border-radius: 6px;
@@ -163,12 +166,27 @@ textarea {
   display: none;
 }
 
+/* the same button as the one under the table, on the right, with the status next to it */
+.send-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+#send {
+  flex: none;
+}
+
 #status {
+  margin: 0;
   font-weight: bold;
+  text-align: right;
 }
 
 .small {
-  font-size: 13px;
+  font-size: 0.65rem;
+  line-height: 1.4;
   color: #555;
 }
 
