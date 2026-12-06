@@ -75,6 +75,12 @@ td {
   text-align: center;
 }
 
+/* an empty cell keeps its height, so the table has its full size before the first letter is typed
+   and the page does not jump when the numbers appear */
+td {
+  height: 25px;
+}
+
 #missing {
   margin-top: 10px;
   font-weight: bold;
@@ -202,5 +208,21 @@ textarea {
 
   footer p {
     margin: 8px 0;
+  }
+}
+
+/* phones: a size smaller text and a tighter table, so the box and the stories fit the screen better */
+@media (max-width: 560px) {
+  body {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  td {
+    height: 22px;
   }
 }
