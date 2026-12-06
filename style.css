@@ -12,15 +12,79 @@ body {
   background: linear-gradient(to bottom, var(--sky-light), var(--sky));
   color: black;
   min-height: 100vh;
+  min-height: 100dvh;
   box-sizing: border-box;
   margin: 0;
-  place-items: center;
-  padding: 20px;
-  /* a column: the boxes and the footer together in the middle of the screen, so no empty gap
-     opens up between them on a tall screen */
+  /* a column: header on top, footer at the bottom, the boxes in the middle of what is left */
   display: flex;
   flex-direction: column;
-  justify-content: center;
+}
+
+/* the header: a white bar across the top, with the page's name and the buttons to leave */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 3px solid var(--deep);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.heart {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--deep);
+  color: white;
+  font-size: 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 24px;
+  color: var(--deep);
+}
+
+.brand p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: #3d6170;
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+}
+
+nav a,
+nav button {
+  padding: 6px 12px;
+  border: 1.5px solid var(--deep);
+  border-radius: 999px;
+  background: white;
+  color: var(--deep);
+  font: inherit;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav button {
+  background: var(--deep);
+  color: white;
 }
 
 main {
@@ -29,7 +93,9 @@ main {
   gap: 20px;
   width: 100%;
   max-width: 1100px;
-  margin: 0 auto 20px;
+  box-sizing: border-box;
+  padding: 20px;
+  margin: auto;
 }
 
 /* the matchmaker box: name fields and table in the middle */
@@ -86,29 +152,27 @@ td {
   font-weight: bold;
 }
 
+/* the footer: a deep blue strip along the bottom, so it is clearly not one of the boxes */
 footer {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 20px;
-  box-sizing: border-box;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.7);
+  padding: 14px 20px;
+  background: var(--deep);
+  color: white;
   text-align: center;
   font-size: 14px;
+  line-height: 21px;
+}
+
+footer p {
+  margin: 4px auto;
+  max-width: 640px;
+}
+
+footer .motto {
+  font-style: italic;
 }
 
 footer a {
-  color: var(--deep);
-}
-
-/* the Contact me button in the footer looks like the links next to it */
-button.link {
-  padding: 0;
-  background: none;
-  color: var(--deep);
-  font: inherit;
-  text-decoration: underline;
+  color: white;
 }
 
 /* the Contact me window */
@@ -198,16 +262,8 @@ textarea {
 
 /* one screen without scrolling, even in a short laptop window: a little less room around the boxes */
 @media (min-width: 700px) and (max-height: 700px) {
-  body {
-    padding: 12px 20px;
-  }
-
   main {
-    margin-bottom: 12px;
-  }
-
-  footer p {
-    margin: 8px 0;
+    padding: 12px 20px;
   }
 }
 
@@ -224,5 +280,31 @@ textarea {
 
   td {
     height: 22px;
+  }
+
+  /* the name on one line, the three buttons on the next, side by side across the full width */
+  header {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav a,
+  nav button {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  main {
+    padding: 16px 14px;
+  }
+
+  footer {
+    font-size: 13px;
+    line-height: 19px;
   }
 }
