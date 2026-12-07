@@ -126,13 +126,23 @@ input {
   border-radius: 6px;
 }
 
+/* every button in the header's pill shape and the page's own font, not the browser's default one */
 button {
-  padding: 8px 14px;
-  border: none;
-  border-radius: 6px;
+  padding: 7px 16px;
+  border: 1.5px solid var(--deep);
+  border-radius: 999px;
   background: var(--deep);
   color: white;
+  font: inherit;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
   cursor: pointer;
+}
+
+button:hover,
+nav a:hover {
+  filter: brightness(1.12);
 }
 
 th,
@@ -204,6 +214,7 @@ dialog::backdrop {
   padding: 0;
   border-radius: 50%;
   font-size: 20px;
+  line-height: 1;
 }
 
 label {
@@ -282,9 +293,10 @@ textarea {
     height: 22px;
   }
 
-  /* the name on one line, the three buttons on the next, side by side across the full width */
+  /* the name on one line, the three buttons on the next: small pills, not stretched across the screen */
   header {
     flex-wrap: wrap;
+    row-gap: 8px;
     padding: 10px 14px;
   }
 
@@ -294,8 +306,12 @@ textarea {
 
   nav a,
   nav button {
-    flex: 1;
-    text-align: center;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+
+  button {
+    padding: 6px 14px;
     font-size: 13px;
   }
 
