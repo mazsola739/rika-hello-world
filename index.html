@@ -27,13 +27,13 @@
 
 <section>
 <h2>Matchmaker</h2>
-<p>
-  <div>
-    <span>Name #1: </span>
-    <input id="name1" type="text" oninput="calculate()" placeholder="enter name here"></input></div>
-
-  <div> <span>Name #2: </span>
-    <input id="name2" type="text" oninput="calculate()" placeholder="enter name here"></input></div>
+<!-- the two names, one under the other, with a little room between them -->
+<div class="names">
+  <label for="name1">Name #1:</label>
+  <input id="name1" type="text" oninput="calculate()" placeholder="enter name here">
+  <label for="name2">Name #2:</label>
+  <input id="name2" type="text" oninput="calculate()" placeholder="enter name here">
+</div>
 
   <div>
     <table>
@@ -142,7 +142,7 @@
         <td> </td>
       </tr>
     </table>
-</p>
+  </div>
 </section>
 
 <section>
