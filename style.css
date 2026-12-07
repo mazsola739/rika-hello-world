@@ -71,7 +71,7 @@ nav a,
 nav button {
   padding: 6px 12px;
   border: 1.5px solid var(--deep);
-  border-radius: 999px;
+  border-radius: 5px;
   background: white;
   color: var(--deep);
   font: inherit;
@@ -111,7 +111,7 @@ section {
   flex: 1;
   min-width: 280px;
   padding: 0 20px 20px;
-  border-radius: 10px;
+  border-radius: 5px;
   background: rgba(255, 255, 255, 0.7);
 }
 
@@ -123,14 +123,14 @@ h2 {
 input {
   padding: 4px 8px;
   border: 1px solid var(--deep);
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
-/* every button in the header's pill shape and the page's own font, not the browser's default one */
+/* every button with the boxes' small rounded corners and the page's own font, not the browser's default one */
 button {
   padding: 7px 16px;
   border: 1.5px solid var(--deep);
-  border-radius: 999px;
+  border-radius: 5px;
   background: var(--deep);
   color: white;
   font: inherit;
@@ -192,7 +192,7 @@ dialog {
   padding: 0;
   border: none;
   max-height: calc(100dvh - 32px);
-  border-radius: 10px;
+  border-radius: 5px;
   background: white;
 }
 
@@ -212,7 +212,7 @@ dialog::backdrop {
   width: 32px;
   height: 32px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: 5px;
   font-size: 20px;
   line-height: 1;
 }
@@ -239,7 +239,7 @@ textarea {
   height: clamp(2.5em, 100dvh - 400px, 120px);
   padding: 4px 8px;
   border: 1px solid var(--deep);
-  border-radius: 6px;
+  border-radius: 4px;
   resize: vertical;
 }
 
@@ -293,7 +293,7 @@ textarea {
     height: 22px;
   }
 
-  /* the name on one line, the three buttons on the next: small pills, not stretched across the screen */
+  /* the name on one line, the three buttons on the next: small buttons, not stretched across the screen */
   header {
     flex-wrap: wrap;
     row-gap: 8px;
